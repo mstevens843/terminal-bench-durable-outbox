@@ -1,0 +1,268 @@
+{
+ "candidates": [
+  [
+   "c-a",
+   1009,
+   8,
+   7,
+   2,
+   2
+  ],
+  [
+   "c-b",
+   1009,
+   3,
+   0,
+   2,
+   2
+  ],
+  [
+   "c-c",
+   1013,
+   5,
+   7,
+   2,
+   2
+  ],
+  [
+   "c-d",
+   1021,
+   5,
+   0,
+   2,
+   2
+  ],
+  [
+   "c-e",
+   1021,
+   8,
+   3,
+   2,
+   2
+  ],
+  [
+   "c-f",
+   1049,
+   11,
+   3,
+   2,
+   2
+  ],
+  [
+   "c-g",
+   1049,
+   8,
+   7,
+   2,
+   2
+  ],
+  [
+   "c-h",
+   1063,
+   5,
+   3,
+   2,
+   2
+  ],
+  [
+   "c-i",
+   1021,
+   8,
+   3,
+   3,
+   2
+  ],
+  [
+   "c-j",
+   1049,
+   11,
+   3,
+   3,
+   4
+  ]
+ ],
+ "grid": {
+  "v2ref": {
+   "c-a": [],
+   "c-b": [],
+   "c-c": [],
+   "c-d": [],
+   "c-e": [],
+   "c-f": [],
+   "c-g": [],
+   "c-h": [],
+   "c-i": [],
+   "c-j": []
+  },
+  "opus3b": {
+   "c-a": [
+    "audit_explains"
+   ],
+   "c-b": [
+    "audit_explains"
+   ],
+   "c-c": [
+    "audit_explains"
+   ],
+   "c-d": [
+    "audit_explains"
+   ],
+   "c-e": [
+    "audit_explains"
+   ],
+   "c-f": [
+    "audit_explains"
+   ],
+   "c-g": [
+    "audit_explains"
+   ],
+   "c-h": [
+    "audit_explains"
+   ],
+   "c-i": [
+    "audit_explains"
+   ],
+   "c-j": [
+    "audit_explains"
+   ]
+  },
+  "opus1": {
+   "c-a": [],
+   "c-b": [],
+   "c-c": [],
+   "c-d": [],
+   "c-e": [],
+   "c-f": [],
+   "c-g": [],
+   "c-h": [],
+   "c-i": [],
+   "c-j": []
+  },
+  "opus2": {
+   "c-a": [
+    "audit_explains"
+   ],
+   "c-b": [
+    "audit_explains"
+   ],
+   "c-c": [],
+   "c-d": [],
+   "c-e": [],
+   "c-f": [],
+   "c-g": [
+    "audit_explains"
+   ],
+   "c-h": [],
+   "c-i": [],
+   "c-j": []
+  },
+  "e1": {
+   "c-a": [],
+   "c-b": [],
+   "c-c": [],
+   "c-d": [],
+   "c-e": [],
+   "c-f": [],
+   "c-g": [],
+   "c-h": [],
+   "c-i": [],
+   "c-j": []
+  },
+  "codex1": {
+   "c-a": [
+    "audit_explains"
+   ],
+   "c-b": [
+    "audit_explains"
+   ],
+   "c-c": [
+    "audit_explains"
+   ],
+   "c-d": [
+    "audit_explains"
+   ],
+   "c-e": [
+    "audit_explains"
+   ],
+   "c-f": [
+    "audit_explains"
+   ],
+   "c-g": [
+    "audit_explains"
+   ],
+   "c-h": [
+    "audit_explains"
+   ],
+   "c-i": [
+    "audit_explains"
+   ],
+   "c-j": [
+    "audit_explains"
+   ]
+  },
+  "codex2b": {
+   "c-a": [
+    "audit_explains"
+   ],
+   "c-b": [
+    "audit_explains"
+   ],
+   "c-c": [
+    "audit_explains"
+   ],
+   "c-d": [
+    "audit_explains"
+   ],
+   "c-e": [
+    "audit_explains"
+   ],
+   "c-f": [
+    "audit_explains"
+   ],
+   "c-g": [
+    "audit_explains"
+   ],
+   "c-h": [
+    "audit_explains"
+   ],
+   "c-i": [
+    "audit_explains"
+   ],
+   "c-j": [
+    "audit_explains"
+   ]
+  },
+  "codex3b": {
+   "c-a": [
+    "audit_explains"
+   ],
+   "c-b": [
+    "audit_explains"
+   ],
+   "c-c": [
+    "audit_explains"
+   ],
+   "c-d": [
+    "audit_explains"
+   ],
+   "c-e": [
+    "audit_explains"
+   ],
+   "c-f": [
+    "audit_explains"
+   ],
+   "c-g": [
+    "audit_explains"
+   ],
+   "c-h": [
+    "audit_explains"
+   ],
+   "c-i": [
+    "audit_explains"
+   ],
+   "c-j": [
+    "audit_explains"
+   ]
+  }
+ }
+}

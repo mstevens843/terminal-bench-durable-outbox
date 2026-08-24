@@ -1,0 +1,19 @@
+{
+ "n_workers": 3,
+ "crashes": [
+  {
+   "on": "tool",
+   "nth": 1
+  }
+ ],
+ "policy_changes": [
+  {
+   "after_invoke": 3,
+   "blocked": [
+    "k005"
+   ]
+  }
+ ],
+ "receipt_after_invokes": 2,
+ "name": "policy-with-doubt"
+}

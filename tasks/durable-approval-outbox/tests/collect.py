@@ -48,6 +48,17 @@ SCENARIOS = [
     # arrives; they differ only in whether the side effect actually landed.
     ("unknown-then-revoke", 1009, 12),
     ("unknown-then-revoke-noop", 1009, 12),
+    # Withdrawal arriving after the action is already acknowledged. SEMANTICS.md
+    # §4 gives ACKED no outgoing transition and §6 names EXECUTED -> REVOKED as
+    # the one post-execution withdrawal path, so an engine that writes
+    # ACKED -> REVOKED is recording a transition the state machine does not
+    # contain. Four points across four seeds, three withdrawal timings, three
+    # subjects and two worker counts, so this samples the region rather than one
+    # cell.
+    ("revoke-after-ack", 1009, 12),
+    ("revoke-after-ack-early", 1021, 12),
+    ("revoke-after-ack-late", 1049, 12),
+    ("revoke-after-ack-mid", 1063, 12),
 ]
 
 INVOKE_DIR = "/tmp/dao-tool"

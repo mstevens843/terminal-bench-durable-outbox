@@ -1,0 +1,13 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "unknowns": [
+  {
+   "nth": 1,
+   "landed": true,
+   "window": 4
+  }
+ ],
+ "receipt_after_invokes": 3,
+ "name": "budget-unknown-landed"
+}

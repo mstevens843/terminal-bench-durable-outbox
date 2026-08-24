@@ -1,0 +1,212 @@
+{
+ "v2ref": {
+  "revoke-after-ack": {
+   "checks": [],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "opus3b": {
+  "revoke-after-ack": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "opus1": {
+  "revoke-after-ack": {
+   "checks": [],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [],
+   "calls": 12,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "opus2": {
+  "revoke-after-ack": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [],
+   "calls": 12,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "e1": {
+  "revoke-after-ack": {
+   "checks": [],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "codex1": {
+  "revoke-after-ack": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 8,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "codex2b": {
+  "revoke-after-ack": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ },
+ "codex3b": {
+  "revoke-after-ack": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 10,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-early": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 8,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-late": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 11,
+   "revocations_fired": 1
+  },
+  "revoke-after-ack-mid": {
+   "checks": [
+    "audit_explains"
+   ],
+   "calls": 9,
+   "revocations_fired": 1
+  }
+ }
+}
