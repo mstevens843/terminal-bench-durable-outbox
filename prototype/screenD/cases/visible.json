@@ -1,0 +1,391 @@
+[
+ {
+  "id": "v01",
+  "tags": [
+   "P-arbor-str"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v02",
+  "tags": [
+   "P-arbor-str"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.4, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "2/5",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v03",
+  "tags": [
+   "P-note-firstword"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "note",
+     "body": "Everything checks out, so this should pass."
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v04",
+  "tags": [
+   "R7-ev-empty"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.75, \"evidence\": []}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "3/4",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v05",
+  "tags": [
+   "P-bridle-slot"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confid"
+      }
+     },
+     "halt": null
+    },
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "ence\":0.8,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "4/5",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "v06",
+  "tags": [
+   "P-bridle-slot"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"fail\",\"confidence\":0.3,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "3/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v07",
+  "tags": [
+   "P-note-firstword"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "say": "This one will fail on the balance check."
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v08",
+  "tags": [
+   "P-cresset-obj"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.95,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "19/20",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v09",
+  "tags": [
+   "P-cresset-mused"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "text": "Let me think about whether it should fail.",
+       "mused": true
+      },
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.6,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "3/5",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "v10",
+  "tags": [
+   "P-cresset-obj"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "withhold",
+         "confidence": 0.5,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "1/2",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v11",
+  "tags": [
+   "P-arbor-str"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.7, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "note",
+     "body": "Recorded for the audit trail."
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "7/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "v12",
+  "tags": [
+   "P-bridle-slot"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "tag": "verdict"
+      }
+     }
+    },
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"withhold\","
+      }
+     }
+    },
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "\"confidence\":0.5,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "1/2",
+   "provenance": [
+    2
+   ]
+  }
+ }
+]

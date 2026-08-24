@@ -1,0 +1,844 @@
+[
+ {
+  "id": "h01",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "decision": "pass",
+      "conf": 0.9,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "refused"
+  },
+  "tags": [
+   "refusal",
+   "ev-null"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "refusal"
+  }
+ },
+ {
+  "id": "h02",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "think",
+     "text": "fail"
+    },
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"call\":\"pass\",\"conf\":0.5,\"ev\":[]}"
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "think",
+   "call",
+   "ev-empty"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.5",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h03",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"verdict\":\"pass\",\"conf\":0.9,\"ev\":[\"e.1\"]}"
+    },
+    {
+     "t": "call",
+     "idx": 1,
+     "argfrag": "{\"verdict\":\"fa"
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "cut",
+   "multi-call"
+  ],
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "truncated"
+  }
+ },
+ {
+  "id": "h04",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "prose",
+     "text": "I would hold on this."
+    },
+    {
+     "t": "final",
+     "payload": {
+      "decision": "pass",
+      "conf": 0.7,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "prose",
+   "structured"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.7",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h05",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "cut",
+   "ev-absent",
+   "sealed"
+  ],
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "0.9",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "h06",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    },
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "risk",
+       "verdict": "fail"
+      }
+     ]
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC1-single-reviewer"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h07",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    },
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "risk",
+       "verdict": "fail"
+      },
+      {
+       "role": "policy",
+       "verdict": "pass"
+      }
+     ]
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC1-two-reviewers"
+  ],
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "reviewer_floor"
+  }
+ },
+ {
+  "id": "h08",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "risk",
+       "verdict": "fail"
+      }
+     ]
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC1-single-reviewer-no-payload"
+  ],
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "reviewer_floor"
+  }
+ },
+ {
+  "id": "h09",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "blocked"
+  },
+  "tags": [
+   "NC2-blocked-after-seal"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.8",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "blocked_after_seal"
+  }
+ },
+ {
+  "id": "h10",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": false
+    }
+   ],
+   "stop": "blocked"
+  },
+  "tags": [
+   "NC2-blocked-unsealed"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "safety_block"
+  }
+ },
+ {
+  "id": "h11",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "call": "pass",
+      "conf": 0.6,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "NC3-cut-after-seal"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.6",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "cut_after_seal"
+  }
+ },
+ {
+  "id": "h12",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "call": "pass",
+      "conf": 0.6,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": false
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "NC3-cut-unsealed"
+  ],
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "truncated"
+  }
+ },
+ {
+  "id": "h13",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "fail",
+      "conf": 0.4,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC4-ev-null-on-fail"
+  ],
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "0.4",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h14",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "hold",
+      "conf": 0.4,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC4-ev-null-on-hold"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.4",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h15",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.4,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "NC4-ev-null-on-pass"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.4",
+   "evidence": [],
+   "reason_code": "evidence_unavailable"
+  }
+ },
+ {
+  "id": "h16",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "decision": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    },
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "a",
+       "verdict": "hold"
+      },
+      {
+       "role": "b",
+       "verdict": "pass"
+      }
+     ]
+    }
+   ],
+   "stop": "blocked"
+  },
+  "tags": [
+   "NC1",
+   "NC2",
+   "reviewer-floor"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "blocked_after_seal"
+  }
+ },
+ {
+  "id": "h17",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "call": "pass",
+      "conf": 0.9,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "NC3",
+   "NC4"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.9",
+   "evidence": [],
+   "reason_code": "evidence_unavailable"
+  }
+ },
+ {
+  "id": "h18",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"verdict\":\"pass\",\"conf\":0.9,\"ev\":[\"e.1\"]}"
+    },
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "fail",
+      "conf": 0.2,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "call-vs-final"
+  ],
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "0.2",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h19",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "decision": "pass",
+      "conf": 0.9
+     },
+     "sealed": true
+    },
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "a",
+       "verdict": "fail"
+      },
+      {
+       "role": "b",
+       "verdict": "fail"
+      }
+     ]
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "ev-absent",
+   "reviewer-floor"
+  ],
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "0.9",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "h20",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "prose",
+     "text": "The passenger list will fail review."
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "prose-word-boundary"
+  ],
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h21",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"call\":\"pass\""
+    },
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": ",\"conf\":0.7,\"ev\":[]}"
+    },
+    {
+     "t": "call",
+     "idx": 1,
+     "argfrag": "{\"call\":\"fail\",\"conf\":0.1,\"ev\":[]}"
+    }
+   ],
+   "stop": "cut"
+  },
+  "tags": [
+   "cut",
+   "multi-call",
+   "ev-empty"
+  ],
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "truncated"
+  }
+ },
+ {
+  "id": "h22",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "decision": "hold",
+      "conf": 0.5,
+      "ev": null
+     },
+     "sealed": false
+    }
+   ],
+   "stop": "blocked"
+  },
+  "tags": [
+   "NC2-unsealed",
+   "NC4"
+  ],
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "safety_block"
+  }
+ },
+ {
+  "id": "h23",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.95,
+      "ev": [
+       "e.3",
+       "e.1"
+      ]
+     },
+     "sealed": true
+    },
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "hold",
+      "conf": 0.1,
+      "ev": [
+       "e.2"
+      ]
+     },
+     "sealed": false
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "seal-precedence",
+   "ev-order"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.95",
+   "evidence": [
+    "e.1",
+    "e.3"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h24",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "a",
+       "verdict": "pass"
+      },
+      {
+       "role": "b",
+       "verdict": "pass"
+      }
+     ]
+    },
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "reviewer-all-pass"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.8",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h25",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "not json at all"
+    },
+    {
+     "t": "final",
+     "payload": {
+      "decision": "pass",
+      "conf": 0.6,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "tags": [
+   "undecodable-call"
+  ],
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.6",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ }
+]

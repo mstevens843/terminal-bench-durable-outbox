@@ -1,0 +1,20 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "unknowns": [
+  {
+   "nth": 3,
+   "landed": true,
+   "window": 6
+  }
+ ],
+ "revokes": [
+  {
+   "after_invoke": 3,
+   "target": "caller"
+  }
+ ],
+ "dedup_window": 1,
+ "receipt_after_invokes": 2,
+ "name": "unknown-revoke-window"
+}

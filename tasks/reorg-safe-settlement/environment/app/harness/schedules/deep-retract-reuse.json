@@ -1,0 +1,9 @@
+{
+  "name": "deep-retract-reuse",
+  "n_replicas": 3,
+  "faults": [
+    { "replica": 0, "attempt": 1, "phase": 1, "commit_ordinal": 2, "when": "after"  },
+    { "replica": 2, "attempt": 1, "phase": 2, "commit_ordinal": 1, "when": "after"  },
+    { "replica": 2, "attempt": 2, "phase": 2, "commit_ordinal": 3, "when": "before" }
+  ]
+}

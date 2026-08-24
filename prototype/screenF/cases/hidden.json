@@ -1,0 +1,1087 @@
+[
+ {
+  "id": "h01",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"fail\", \"conf\": 0.1}"
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "frag-after-seal-ignored"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h02",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"fail\", \"conf\": 0.2}"
+    },
+    {
+     "k": "seal",
+     "sid": 2
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "highest-sid-wins-not-last"
+  ],
+  "expected": {
+   "confidence": "0.2",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h03",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"fail\", \"conf\": 0.4}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "sealed-beats-unsealed"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h04",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"pass\"}"
+    },
+    {
+     "k": "seal",
+     "sid": 2
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "conf-min-unknown-propagates"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h05",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.2}"
+    },
+    {
+     "k": "seal",
+     "sid": 2
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "conf-min-across-sealed"
+  ],
+  "expected": {
+   "confidence": "0.2",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h06",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "single-role-advisory"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h07",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      },
+      {
+       "role": "policy",
+       "v": "pass"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "two-roles-apply-floor"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "panel_floor"
+  }
+ },
+ {
+  "id": "h08",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      }
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "pass"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "panel-last-per-role-wins"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h09",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      }
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "audit",
+       "v": "pass"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "two-panels-two-roles"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "panel_floor"
+  }
+ },
+ {
+  "id": "h10",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "single-role-decides-when-nothing-structured"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "panel_floor"
+  }
+ },
+ {
+  "id": "h11",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "blocked"
+    }
+   ]
+  },
+  "tags": [
+   "blocked-after-seal"
+  ],
+  "expected": {
+   "confidence": "0.8",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "blocked_after_seal"
+  }
+ },
+ {
+  "id": "h12",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "blocked"
+    }
+   ]
+  },
+  "tags": [
+   "blocked-unsealed"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "ABSTAIN",
+   "evidence": [],
+   "reason_code": "safety_block"
+  }
+ },
+ {
+  "id": "h13",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "cut"
+    }
+   ]
+  },
+  "tags": [
+   "cut-after-seal"
+  ],
+  "expected": {
+   "confidence": "0.8",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "cut_after_seal"
+  }
+ },
+ {
+  "id": "h14",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "cut"
+    }
+   ]
+  },
+  "tags": [
+   "cut-unsealed"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "ERROR",
+   "evidence": [],
+   "reason_code": "truncated"
+  }
+ },
+ {
+  "id": "h15",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.a.1",
+      "e.b.1"
+     ]
+    },
+    {
+     "k": "evid",
+     "drop": [
+      "e.a"
+     ]
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.a.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "evid-add-drop-add-order"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.a.2",
+    "e.b.1"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h16",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.a.1"
+     ]
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.a.2"
+     ]
+    },
+    {
+     "k": "evid",
+     "drop": [
+      "e."
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "evid-drop-everything"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "ERROR",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "h17",
+  "doc": {
+   "provider": "beta",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"decision\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "a",
+       "v": "hold"
+      },
+      {
+       "role": "b",
+       "v": "pass"
+      }
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "blocked"
+    }
+   ]
+  },
+  "tags": [
+   "panel-floor",
+   "blocked-after-seal"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "ABSTAIN",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "blocked_after_seal"
+  }
+ },
+ {
+  "id": "h18",
+  "doc": {
+   "provider": "gamma",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 3,
+     "part": "{\"call\": \"pass\", \"conf\": 0.7}"
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"call\": \"fail\", \"conf\": 0.2}"
+    },
+    {
+     "k": "seal",
+     "sid": 3
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "highest-sid",
+   "interleaved-seals"
+  ],
+  "expected": {
+   "confidence": "0.2",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h19",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "say",
+     "text": "hold on"
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.6}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "prose-loses-to-structured"
+  ],
+  "expected": {
+   "confidence": "0.6",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h20",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "say",
+     "text": "The passenger list will fail review."
+    }
+   ]
+  },
+  "tags": [
+   "prose-word-boundary"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "FAIL",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h21",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\":\"pass\""
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": ",\"conf\":0.5}"
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "seal-mid-stream-leaves-unparseable"
+  ],
+  "expected": {
+   "confidence": "UNKNOWN",
+   "decision": "ERROR",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h22",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "double-seal"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h23",
+  "doc": {
+   "provider": "beta",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"decision\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "evid",
+     "drop": [
+      "e.alpha.1"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "partial-prefix-drop"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "h24",
+  "doc": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "r",
+       "v": "fail"
+      }
+     ]
+    },
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "r",
+       "v": "fail"
+      },
+      {
+       "role": "s",
+       "v": "fail"
+      }
+     ]
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "role-grows-to-two"
+  ],
+  "expected": {
+   "confidence": "0.9",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "panel_floor"
+  }
+ },
+ {
+  "id": "h25",
+  "doc": {
+   "provider": "gamma",
+   "events": [
+    {
+     "k": "mull",
+     "text": "pass"
+    },
+    {
+     "k": "say",
+     "text": "fail"
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"call\": \"hold\", \"conf\": 0.3}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "cut"
+    }
+   ]
+  },
+  "tags": [
+   "mull",
+   "prose",
+   "structured",
+   "cut-after-seal"
+  ],
+  "expected": {
+   "confidence": "0.3",
+   "decision": "ABSTAIN",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "cut_after_seal"
+  }
+ }
+]

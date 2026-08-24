@@ -1,0 +1,21 @@
+{
+ "n_workers": 3,
+ "crashes": [
+  {
+   "on": "tool",
+   "nth": 1
+  },
+  {
+   "on": "tool",
+   "nth": 3
+  },
+  {
+   "on": "tool",
+   "nth": 5
+  }
+ ],
+ "revokes": [],
+ "dedup_window": 1,
+ "receipt_after_invokes": 2,
+ "name": "window-expiry"
+}

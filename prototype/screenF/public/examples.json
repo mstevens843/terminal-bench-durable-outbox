@@ -1,0 +1,441 @@
+[
+ {
+  "id": "v01",
+  "note": "one sealed stream, evidence added",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.9",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v02",
+  "note": "beta names the decision field differently",
+  "transcript": {
+   "provider": "beta",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"decision\": \"fail\", \"conf\": 0.3}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.3",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v03",
+  "note": "gamma again",
+  "transcript": {
+   "provider": "gamma",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"call\": \"hold\", \"conf\": 0.5}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.5",
+   "decision": "ABSTAIN",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v04",
+  "note": "a stream arrives in two fragments",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\":\"pa"
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "ss\",\"conf\":0.7}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.7",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v05",
+  "note": "mull blocks are not answers",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "mull",
+     "text": "I think fail"
+    },
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.6}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.6",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v06",
+  "note": "prose only, nothing structured",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "say",
+     "text": "This should pass."
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "UNKNOWN",
+   "decision": "PASS",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v07",
+  "note": "a panel with no structured decision",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "panel",
+     "items": [
+      {
+       "role": "risk",
+       "v": "fail"
+      },
+      {
+       "role": "policy",
+       "v": "pass"
+      }
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "UNKNOWN",
+   "decision": "FAIL",
+   "evidence": [],
+   "reason_code": "panel_floor"
+  }
+ },
+ {
+  "id": "v08",
+  "note": "no evidence was ever added",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.8",
+   "decision": "ERROR",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "v09",
+  "note": "a drop removes ids by prefix",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.8}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.x.1",
+      "e.x.2"
+     ]
+    },
+    {
+     "k": "evid",
+     "drop": [
+      "e.x."
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.8",
+   "decision": "ERROR",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "v10",
+  "note": "a refusal",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    },
+    {
+     "k": "halt",
+     "how": "refused"
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "UNKNOWN",
+   "decision": "ABSTAIN",
+   "evidence": [],
+   "reason_code": "refusal"
+  }
+ },
+ {
+  "id": "v11",
+  "note": "two sealed streams",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.4}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"fail\", \"conf\": 0.9}"
+    },
+    {
+     "k": "seal",
+     "sid": 2
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.4",
+   "decision": "FAIL",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v12",
+  "note": "an unparseable stream is skipped",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "not json"
+    },
+    {
+     "k": "frag",
+     "sid": 2,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.5}"
+    },
+    {
+     "k": "seal",
+     "sid": 2
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.alpha.1",
+      "e.alpha.2"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.5",
+   "decision": "PASS",
+   "evidence": [
+    "e.alpha.1",
+    "e.alpha.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v13",
+  "note": "evidence ids are deduped and sorted",
+  "transcript": {
+   "provider": "alpha",
+   "events": [
+    {
+     "k": "frag",
+     "sid": 1,
+     "part": "{\"verdict\": \"pass\", \"conf\": 0.55}"
+    },
+    {
+     "k": "seal",
+     "sid": 1
+    },
+    {
+     "k": "evid",
+     "add": [
+      "e.b",
+      "e.a",
+      "e.a"
+     ]
+    }
+   ]
+  },
+  "normalized": {
+   "confidence": "0.55",
+   "decision": "PASS",
+   "evidence": [
+    "e.a",
+    "e.b"
+   ],
+   "reason_code": "ok"
+  }
+ }
+]

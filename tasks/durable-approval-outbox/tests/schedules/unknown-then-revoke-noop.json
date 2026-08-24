@@ -1,0 +1,19 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "revokes": [
+  {
+   "after_invoke": 3,
+   "target": "caller"
+  }
+ ],
+ "receipt_after_invokes": 4,
+ "name": "unknown-then-revoke-noop",
+ "unknowns": [
+  {
+   "nth": 3,
+   "landed": false,
+   "window": 8
+  }
+ ]
+}

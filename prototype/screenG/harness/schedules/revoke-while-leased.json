@@ -1,0 +1,2 @@
+{ "name": "revoke-while-leased", "n_workers": 2, "crashes": [],
+  "revokes": [ {"after_lease_nth": 1}, {"after_lease_nth": 4}, {"after_lease_nth": 7} ] }

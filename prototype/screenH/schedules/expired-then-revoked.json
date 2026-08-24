@@ -1,0 +1,25 @@
+{
+ "n_workers": 3,
+ "crashes": [
+  {
+   "on": "tool",
+   "nth": 2
+  }
+ ],
+ "revokes": [
+  {
+   "after_invoke": 5,
+   "target": "caller"
+  }
+ ],
+ "unknowns": [
+  {
+   "nth": 5,
+   "landed": false,
+   "window": 4
+  }
+ ],
+ "dedup_window": 1,
+ "receipt_after_invokes": 1,
+ "name": "expired-then-revoked"
+}

@@ -1,0 +1,9 @@
+# harness/replayer.py is the serial implementation of spec/SEMANTICS.md that the
+# verifier computes its expected values from. It is deliberately NOT shipped to
+# the agent: it contains the canonical-history and confirmed-height logic the
+# task asks the agent to derive, so including it would hand over the answer.
+#
+# It is excluded here rather than deleted from the source tree, because
+# tests/baseline/ takes its copy from this directory via scripts/sync-baseline.sh
+# and the verifier still needs it.
+app/harness/replayer.py

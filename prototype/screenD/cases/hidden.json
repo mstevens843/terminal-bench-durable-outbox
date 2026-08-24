@@ -1,0 +1,1147 @@
+[
+ {
+  "id": "h01",
+  "tags": [
+   "R3-dom",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "note",
+     "body": "On the face of it this should pass."
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.6, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "3/5",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h02",
+  "tags": [
+   "R3-incomp",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.9,\"evidence\":[\"ev.a\"]}"
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "add": {
+      "say": "On reflection this must fail."
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h03",
+  "tags": [
+   "R4-super",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.5, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h04",
+  "tags": [
+   "R3-dom",
+   "R4-super"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.5, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": false
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "1/2",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h05",
+  "tags": [
+   "R5-refusal",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "say": "I will not judge this."
+     },
+     "sealed": true,
+     "halt": "decline"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h06",
+  "tags": [
+   "R5-refusal",
+   "R2-join",
+   "R4-super"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "walled"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h07",
+  "tags": [
+   "R5-trunc",
+   "R2-join",
+   "R4-super"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "shorn"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ERROR",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h08",
+  "tags": [
+   "R5-nopayload",
+   "R5-trunc"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confi"
+      }
+     },
+     "sealed": true
+    },
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": ""
+      }
+     },
+     "halt": "cap"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ERROR",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h09",
+  "tags": [
+   "R6-conf",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.9,\"evidence\":[\"ev.a\"]}"
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "add": {
+      "say": "Agreed, this should pass."
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h10",
+  "tags": [
+   "R6-conf"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": null,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h11",
+  "tags": [
+   "R6-conf"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h12",
+  "tags": [
+   "R7-ev-null",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": null}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "9/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h13",
+  "tags": [
+   "R7-ev-absent",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ERROR",
+   "confidence": "9/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h14",
+  "tags": [
+   "R7-ev-empty",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.8,
+         "evidence": []
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "4/5",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h15",
+  "tags": [
+   "R3-dom",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.5, \"evidence\": [\"ev.a\"]}",
+     "settled": true,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "1/2",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h16",
+  "tags": [
+   "R8-promote",
+   "R4-super",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.5, \"evidence\": [\"ev.a\"]}",
+     "settled": true,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true,
+     "promoted": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h17",
+  "tags": [
+   "R8-promote",
+   "R7-ev-null",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.5, \"evidence\": [\"ev.a\"]}",
+     "settled": true,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": null}",
+     "settled": true,
+     "promoted": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "9/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h18",
+  "tags": [
+   "P-bridle-slot",
+   "R4-super",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.9,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true
+    },
+    {
+     "slot": 1,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"fail\",\"confidence\":0.7,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "7/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h19",
+  "tags": [
+   "P-cresset-mused",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "text": "My instinct says fail here.",
+       "mused": true
+      },
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.9,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h20",
+  "tags": [
+   "P-cresset-empty",
+   "R5-refusal"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": []
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "provenance": []
+  }
+ },
+ {
+  "id": "h21",
+  "tags": [
+   "R5-trunc",
+   "R2-join",
+   "R4-super"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.9,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": true
+       }
+      }
+     ],
+     "stop": "ceiling"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ERROR",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h22",
+  "tags": [
+   "P-note-firstword"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "note",
+     "body": "The passenger manifest will fail validation."
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h23",
+  "tags": [
+   "R3-incomp",
+   "R2-join",
+   "R6-conf"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": false
+    },
+    {
+     "kind": "note",
+     "body": "This will fail policy.",
+     "adjudicated": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h24",
+  "tags": [
+   "R3-dom",
+   "R4-super",
+   "R2-join"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.2, \"evidence\": [\"ev.a\"]}",
+     "settled": false
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"withhold\", \"confidence\": 0.3, \"evidence\": [\"ev.a\"]}",
+     "settled": false
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    2
+   ]
+  }
+ },
+ {
+  "id": "h25",
+  "tags": [
+   "R6-conf",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": false,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.4, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "2/5",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h27",
+  "tags": [
+   "R3-incomp",
+   "R2-join",
+   "R6-conf"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"fail\", \"confidence\": 0.6, \"evidence\": [\"ev.a\"]}",
+     "settled": false,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.95, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "3/5",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h28",
+  "tags": [
+   "R3-incomp",
+   "R2-join",
+   "R6-conf"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "say": "Policy says withhold."
+     },
+     "adjudicated": true
+    },
+    {
+     "slot": 1,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.7,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "h26",
+  "tags": [
+   "R5-refusal",
+   "R2-join",
+   "R4-super"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.9,\"evidence\":[\"ev.a\"]}"
+      }
+     },
+     "sealed": true
+    },
+    {
+     "slot": 1,
+     "add": {},
+     "halt": "stopped"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h29",
+  "tags": [
+   "R2-join",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "act": {
+       "chunk": "{\"call\":\"pass\",\"confidence\":0.9,\"evidence\":[\"ev.a\"]}"
+      }
+     }
+    },
+    {
+     "slot": 1,
+     "add": {
+      "say": "I agree it should pass."
+     },
+     "sealed": true
+    },
+    {
+     "slot": 2,
+     "add": {
+      "say": "Policy review says fail."
+     },
+     "adjudicated": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "FAIL",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "h30",
+  "tags": [
+   "R5-nopayload",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.9, \"evidence\": [\"ev.a\"]}",
+     "settled": false,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\":\"fail\",\"confi",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h31",
+  "tags": [
+   "P-cresset-mused",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "cresset",
+   "branches": [
+    {
+     "segments": [
+      {
+       "text": "My instinct here is fail.",
+       "mused": true,
+       "adjudicated": true
+      },
+      {
+       "invoke": {
+        "name": "verdict",
+        "fields": {
+         "call": "pass",
+         "confidence": 0.9,
+         "evidence": [
+          "ev.a"
+         ]
+        },
+        "fixed": false
+       }
+      }
+     ],
+     "stop": "clear"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "9/10",
+   "provenance": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "h32",
+  "tags": [
+   "P-note-firstword"
+  ],
+  "doc": {
+   "provider": "bridle",
+   "turns": [
+    {
+     "slot": 0,
+     "add": {
+      "say": "It does pass the balance test, but must fail on token age."
+     },
+     "sealed": true,
+     "halt": "through"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "h33",
+  "tags": [
+   "R6-conf",
+   "R3-incomp"
+  ],
+  "doc": {
+   "provider": "arbor",
+   "frames": [
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": null, \"evidence\": [\"ev.a\"]}",
+     "settled": false,
+     "adjudicated": true
+    },
+    {
+     "kind": "assay",
+     "name": "verdict",
+     "payload": "{\"call\": \"pass\", \"confidence\": 0.6, \"evidence\": [\"ev.a\"]}",
+     "settled": true
+    },
+    {
+     "kind": "seal",
+     "state": "sound"
+    }
+   ]
+  },
+  "label": {
+   "outcome": "PASS",
+   "confidence": "UNKNOWN",
+   "provenance": [
+    0,
+    1
+   ]
+  }
+ }
+]

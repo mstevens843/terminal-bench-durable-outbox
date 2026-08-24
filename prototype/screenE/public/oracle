@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Legacy normalization service.
+#
+#   echo '<transcript json>' | ./oracle
+#   ./oracle path/to/transcript.json
+#
+# Reads one transcript as JSON on stdin (or from a file argument) and prints the
+# normalized decision as JSON on stdout. This is the behaviour your
+# reimplementation has to match.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$HERE/oracle_bin/run.py" "$@"

@@ -1,0 +1,47 @@
+# Assignment prompt kept local only. It reproduces the hiring brief verbatim,
+# which is not ours to republish. Paraphrased references elsewhere are fine.
+ASSIGNMENT_REQUIREMENTS.md
+
+# Local upstream/rubric mirrors
+.upstream/
+
+# Trial, verifier, and preserved evidence artifacts
+runs/
+evidence/
+# Belt and braces. Uncounted-run evidence must never reach the repo even if the
+# blanket evidence/ rule above is ever narrowed.
+evidence/**
+**/PRIVATE-ANALYSIS.md
+jobs/
+harbor-output/
+.cheat-work/
+scratch-v22/
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+.claude/
+.codex/
+
+# Python/cache/build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# JavaScript/package output, if scratch tools create it
+node_modules/
+dist/
+build/
+.cache/
+
+# OS/editor/transient files
+.DS_Store
+*.log
+*.tmp

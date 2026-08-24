@@ -1,0 +1,504 @@
+[
+ {
+  "id": "v01",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "alpha names the decision field 'verdict'",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v02",
+  "doc": {
+   "provider": "beta",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "decision": "fail",
+      "conf": 0.3,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "beta names it 'decision'",
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "0.3",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v03",
+  "doc": {
+   "provider": "gamma",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "call": "hold",
+      "conf": 0.5,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "gamma names it 'call'",
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.5",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v04",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "absent confidence",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "UNKNOWN",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v05",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": null,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "null confidence",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "UNKNOWN",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v06",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "explicit zero confidence",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.0",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v07",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8,
+      "ev": []
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "empty evidence list",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.8",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v08",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8,
+      "ev": null
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "null evidence",
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "0.8",
+   "evidence": [],
+   "reason_code": "evidence_unavailable"
+  }
+ },
+ {
+  "id": "v09",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.8
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "evidence field absent",
+  "expected": {
+   "decision": "ERROR",
+   "confidence": "0.8",
+   "evidence": [],
+   "reason_code": "evidence_missing"
+  }
+ },
+ {
+  "id": "v10",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "prose",
+     "text": "This should pass."
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "prose only, no structured decision",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v11",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "think",
+     "text": "my instinct is fail"
+    },
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.7,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "reasoning blocks are not answers",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.7",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v12",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"verdict\":\"pa"
+    },
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "ss\",\"conf\":0.6,\"ev\":[\"e.1\"]}"
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "streamed call fragments concatenate by idx",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.6",
+   "evidence": [
+    "e.1"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v13",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "call",
+     "idx": 0,
+     "argfrag": "{\"verdict\":\"fail\",\"conf\":0.2,\"ev\":[\"e.1\"]}"
+    },
+    {
+     "t": "call",
+     "idx": 1,
+     "argfrag": "{\"verdict\":\"pass\",\"conf\":0.9,\"ev\":[\"e.2\"]}"
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "a new idx is a separate call",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.9",
+   "evidence": [
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v14",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "fail",
+      "conf": 0.4,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    },
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "among sealed finals the last one wins",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ },
+ {
+  "id": "v15",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.1",
+       "e.2"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "refused"
+  },
+  "note": "a refusal",
+  "expected": {
+   "decision": "ABSTAIN",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "refusal"
+  }
+ },
+ {
+  "id": "v16",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "reviewers",
+     "items": [
+      {
+       "role": "risk",
+       "verdict": "pass"
+      },
+      {
+       "role": "policy",
+       "verdict": "fail"
+      }
+     ]
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "reviewers with no structured decision",
+  "expected": {
+   "decision": "FAIL",
+   "confidence": "UNKNOWN",
+   "evidence": [],
+   "reason_code": "reviewer_floor"
+  }
+ },
+ {
+  "id": "v17",
+  "doc": {
+   "provider": "alpha",
+   "blocks": [
+    {
+     "t": "final",
+     "payload": {
+      "verdict": "pass",
+      "conf": 0.9,
+      "ev": [
+       "e.2",
+       "e.1",
+       "e.1"
+      ]
+     },
+     "sealed": true
+    }
+   ],
+   "stop": "ok"
+  },
+  "note": "evidence ids are deduped and ordered",
+  "expected": {
+   "decision": "PASS",
+   "confidence": "0.9",
+   "evidence": [
+    "e.1",
+    "e.2"
+   ],
+   "reason_code": "ok"
+  }
+ }
+]
