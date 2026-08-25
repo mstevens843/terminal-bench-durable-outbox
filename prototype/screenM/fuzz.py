@@ -136,14 +136,15 @@ def main():
     pg.start_cluster()
     tool.ensure_server()
 
-    install("/work/engines/opus3b")
+    import os
+    install("/work/engines/" + os.environ.get("FUZZ_ENGINE","opus3b"))
     tally = Counter()
     fired_tally = Counter()
     hits = []
     t0 = time.time()
     for i in range(n):
         sched, seed, keys = gen(rng)
-        out = score("opus3b", sched, seed, keys)
+        out = score(os.environ.get("FUZZ_ENGINE","opus3b"), sched, seed, keys)
         kind, bad = out[0], out[1]
         tally[kind] += 1
         if kind != "error":
@@ -153,7 +154,7 @@ def main():
         if kind == "fail":
             hits.append({"sched": sched, "seed": seed, "keys": keys,
                          "checks": [b[0] for b in bad], "detail": bad[0][1]})
-            print(f"  [{i}] OPUS3B FAILS {[b[0] for b in bad]}  seed={seed} keys={keys}")
+            print(f"  [{i}] SUBJECT FAILS {[b[0] for b in bad]}  seed={seed} keys={keys}")
             print(f"       {json.dumps(sched)}")
         elif kind == "error":
             tally["error"] += 0

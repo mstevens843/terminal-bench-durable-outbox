@@ -51,14 +51,21 @@ SCENARIOS = [
     # Withdrawal arriving after the action is already acknowledged. SEMANTICS.md
     # §4 gives ACKED no outgoing transition and §6 names EXECUTED -> REVOKED as
     # the one post-execution withdrawal path, so an engine that writes
-    # ACKED -> REVOKED is recording a transition the state machine does not
-    # contain. Four points across four seeds, three withdrawal timings, three
-    # subjects and two worker counts, so this samples the region rather than one
-    # cell.
-    ("revoke-after-ack", 1009, 12),
-    ("revoke-after-ack-early", 1021, 12),
-    ("revoke-after-ack-late", 1049, 12),
-    ("revoke-after-ack-mid", 1063, 12),
+    # ACKED -> REVOKED records a transition the state machine does not contain.
+    #
+    # These withdraw the FIRST subject. Which subject matters: k000 is decided
+    # and worked first, so it is reliably ACKED by the time the withdrawal
+    # lands, whereas a later subject is often still in flight and the engine
+    # never reaches the branch. An earlier family aimed at subjects 3 and 7 and
+    # let an engine through that had the bug. Worker count, withdrawal timing
+    # and receipt delay are varied across the six so this is not one
+    # configuration repeated.
+    ("revoke-after-ack-a", 1009, 12),
+    ("revoke-after-ack-b", 1009, 12),
+    ("revoke-after-ack-c", 1009, 12),
+    ("revoke-after-ack-d", 1021, 12),
+    ("revoke-after-ack-e", 1049, 12),
+    ("revoke-after-ack-f", 1049, 12),
 ]
 
 INVOKE_DIR = "/tmp/dao-tool"

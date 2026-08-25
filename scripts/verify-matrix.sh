@@ -28,6 +28,6 @@ run "cheat-empty-ledger"      cheat-empty-ledger
 run "cheat-ledger-rebind"     cheat-ledger-rebind
 echo                                          | tee -a "$OUT"
 echo "=== preserved trial engines ==="        | tee -a "$OUT"
-for e in opus3b opus1 opus2 codex1 codex2b codex3b e1 v2ref; do
+for e in fhc3 fhc2 fhc1 opus3b opus1 opus2 codex1 codex2b codex3b e1 v2ref; do
   run "$e" --dir "$E/$e"
 done

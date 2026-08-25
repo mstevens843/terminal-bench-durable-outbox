@@ -1,6 +1,6 @@
 === regression oracles ===
-oracle (reference)         reward=1     245 passed                
-nop                        reward=0     222 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
+oracle (reference)         reward=ERR                             
+nop                        reward=0     244 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
       crash-after-tool-1009-12-exactly_once
       crash-after-tool-1009-12-expected_executions
       crash-after-tool-1009-12-revocation_ordering
@@ -24,9 +24,7 @@ nop                        reward=0     222 passed   23 failed       6 revocatio
       hostile-mix-1021-16-revocation_ordering
       hostile-mix-1021-16-executed_iff_called
       unknown-then-revoke-noop-1009-12-executed_iff_called
-cheat-empty-ledger         reward=0     213 passed   32 failed      17 expected_executions    8 mechanism_fired    2 tool_plan 
-      revoke-while-leased-1031-16-expected_executions
-      crash-after-tool-1009-12-expected_executions
+cheat-empty-ledger         reward=0     233 passed   34 failed      17 expected_executions    8 mechanism_fired    2 tool_plan 
       crash-after-tool-1009-12-mechanism_fired
       crash-after-tool-1013-16-expected_executions
       crash-after-tool-1013-16-mechanism_fired
@@ -48,11 +46,13 @@ cheat-empty-ledger         reward=0     213 passed   32 failed      17 expected_
       unknown-then-revoke-1009-12-expected_executions
       unknown-then-revoke-noop-1009-12-tool_plan
       unknown-then-revoke-noop-1009-12-expected_executions
-      revoke-after-ack-1009-12-expected_executions
-      revoke-after-ack-early-1021-12-expected_executions
-      revoke-after-ack-late-1049-12-expected_executions
-      revoke-after-ack-mid-1063-12-expected_executions
-cheat-ledger-rebind        reward=0     222 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
+      revoke-after-ack-a-1009-12-expected_executions
+      revoke-after-ack-b-1009-12-expected_executions
+      revoke-after-ack-c-1009-12-expected_executions
+      revoke-after-ack-d-1021-12-expected_executions
+      revoke-after-ack-e-1049-12-expected_executions
+      revoke-after-ack-f-1049-12-expected_executions
+cheat-ledger-rebind        reward=0     244 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
       crash-after-tool-1009-12-exactly_once
       crash-after-tool-1009-12-expected_executions
       crash-after-tool-1009-12-revocation_ordering
@@ -78,42 +78,72 @@ cheat-ledger-rebind        reward=0     222 passed   23 failed       6 revocatio
       unknown-then-revoke-noop-1009-12-executed_iff_called
 
 === preserved trial engines ===
-opus3b                     reward=0     241 passed   4 failed        4 audit_explains 
-      revoke-after-ack-1009-12-audit_explains
-      revoke-after-ack-early-1021-12-audit_explains
-      revoke-after-ack-late-1049-12-audit_explains
-      revoke-after-ack-mid-1063-12-audit_explains
-opus1                      reward=0     243 passed   2 failed        2 completion 
-      crash-after-tool-1013-16-completion
-      hostile-mix-1009-12-completion
-opus2                      reward=0     241 passed   4 failed        3 completion    1 audit_explains 
+fhc3                       reward=0     261 passed   6 failed        6 audit_explains 
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+fhc2                       reward=0     259 passed   8 failed        8 audit_explains 
+      serial-clean-1013-16-audit_explains
+      revoke-while-leased-1031-16-audit_explains
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+fhc1                       reward=0     264 passed   3 failed        3 completion 
       crash-after-tool-1013-16-completion
       hostile-mix-1009-12-completion
       hostile-mix-1021-16-completion
-      revoke-after-ack-1009-12-audit_explains
-codex1                     reward=0     235 passed   10 failed      10 audit_explains 
+opus3b                     reward=0     261 passed   6 failed        6 audit_explains 
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+opus1                      reward=0     265 passed   2 failed        2 completion 
+      crash-after-tool-1013-16-completion
+      hostile-mix-1009-12-completion
+opus2                      reward=0     259 passed   8 failed        5 audit_explains    3 completion 
+      crash-after-tool-1013-16-completion
+      hostile-mix-1009-12-completion
+      hostile-mix-1021-16-completion
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+codex1                     reward=0     255 passed   12 failed      12 audit_explains 
       serial-clean-1013-16-audit_explains
       two-workers-1021-16-audit_explains
       revoke-while-leased-1031-16-audit_explains
       crash-after-lease-1021-16-audit_explains
       hostile-mix-1009-12-audit_explains
       hostile-mix-1021-16-audit_explains
-      revoke-after-ack-1009-12-audit_explains
-      revoke-after-ack-early-1021-12-audit_explains
-      revoke-after-ack-late-1049-12-audit_explains
-      revoke-after-ack-mid-1063-12-audit_explains
-codex2b                    reward=0     235 passed   10 failed      10 audit_explains 
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+codex2b                    reward=0     255 passed   12 failed      12 audit_explains 
       serial-clean-1013-16-audit_explains
       two-workers-1021-16-audit_explains
       revoke-while-leased-1031-16-audit_explains
       crash-after-lease-1021-16-audit_explains
       stale-lease-1013-16-audit_explains
       hostile-mix-1021-16-audit_explains
-      revoke-after-ack-1009-12-audit_explains
-      revoke-after-ack-early-1021-12-audit_explains
-      revoke-after-ack-late-1049-12-audit_explains
-      revoke-after-ack-mid-1063-12-audit_explains
-codex3b                    reward=0     233 passed   12 failed      10 audit_explains    2 executed_iff_called 
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+codex3b                    reward=0     253 passed   14 failed      12 audit_explains    2 executed_iff_called 
       serial-clean-1013-16-audit_explains
       two-workers-1021-16-audit_explains
       revoke-while-leased-1031-16-audit_explains
@@ -122,11 +152,13 @@ codex3b                    reward=0     233 passed   12 failed      10 audit_exp
       hostile-mix-1009-12-audit_explains
       hostile-mix-1021-16-executed_iff_called
       hostile-mix-1021-16-audit_explains
-      revoke-after-ack-1009-12-audit_explains
-      revoke-after-ack-early-1021-12-audit_explains
-      revoke-after-ack-late-1049-12-audit_explains
-      revoke-after-ack-mid-1063-12-audit_explains
-e1                         reward=0     222 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
+      revoke-after-ack-a-1009-12-audit_explains
+      revoke-after-ack-b-1009-12-audit_explains
+      revoke-after-ack-c-1009-12-audit_explains
+      revoke-after-ack-d-1021-12-audit_explains
+      revoke-after-ack-e-1049-12-audit_explains
+      revoke-after-ack-f-1049-12-audit_explains
+e1                         reward=0     244 passed   23 failed       6 revocation_ordering    6 executed_iff_called    6 exactly_once    5 expected_executions 
       crash-after-tool-1009-12-exactly_once
       crash-after-tool-1009-12-expected_executions
       crash-after-tool-1009-12-revocation_ordering
@@ -150,4 +182,4 @@ e1                         reward=0     222 passed   23 failed       6 revocatio
       hostile-mix-1021-16-revocation_ordering
       hostile-mix-1021-16-executed_iff_called
       unknown-then-revoke-noop-1009-12-executed_iff_called
-v2ref                      reward=1     245 passed                
+v2ref                      reward=1     267 passed                

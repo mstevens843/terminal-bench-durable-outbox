@@ -1,13 +1,13 @@
 {
- "name": "revoke-after-ack-early",
+ "name": "revoke-after-ack-a",
  "n_workers": 2,
  "crashes": [],
  "unknowns": [],
  "revokes": [
   {
-   "after_invoke": 5,
+   "after_invoke": 3,
    "key_index": 0
   }
  ],
- "receipt_after_invokes": 2
+ "receipt_after_invokes": 0
 }

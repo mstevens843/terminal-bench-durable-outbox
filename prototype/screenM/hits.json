@@ -6,116 +6,30 @@
    "crashes": [
     {
      "on": "tool",
-     "nth": 8
-    },
-    {
-     "on": "tool",
-     "nth": 1
-    },
-    {
-     "on": "commit",
-     "nth": 12
-    }
-   ],
-   "unknowns": [],
-   "revokes": [
-    {
-     "after_invoke": 1,
-     "target": "caller"
-    },
-    {
-     "after_invoke": 8,
-     "key_index": 7
-    },
-    {
-     "after_invoke": 9,
-     "target": "caller"
-    }
-   ],
-   "receipt_after_invokes": 4
-  },
-  "seed": 1009,
-  "keys": 12,
-  "checks": [
-   "audit_explains"
-  ],
-  "detail": "audit for r0011 records an illegal transition 'ACKED' -> 'REVOKED'"
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 3,
-   "crashes": [
-    {
-     "on": "commit",
      "nth": 2
     },
     {
      "on": "tool",
-     "nth": 4
-    },
-    {
-     "on": "tool",
-     "nth": 12
+     "nth": 2
     }
    ],
    "unknowns": [
     {
-     "nth": 9,
+     "nth": 10,
      "landed": true,
      "window": 9
-    }
-   ],
-   "revokes": [
-    {
-     "after_invoke": 5,
-     "target": "caller"
     },
     {
-     "after_invoke": 4,
-     "target": "caller"
-    },
-    {
-     "after_invoke": 3,
-     "target": "caller"
-    }
-   ],
-   "receipt_after_invokes": 2
-  },
-  "seed": 1013,
-  "keys": 12,
-  "checks": [
-   "tool_plan"
-  ],
-  "detail": "the schedule declares 1 unknown outcome(s) but 0 fired; the interleaving it names was not "
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 4,
-   "crashes": [
-    {
-     "on": "tool",
-     "nth": 7
-    }
-   ],
-   "unknowns": [
-    {
-     "nth": 1,
+     "nth": 10,
      "landed": false,
-     "window": 10
-    },
-    {
-     "nth": 8,
-     "landed": true,
-     "window": 2
+     "window": 6
     }
    ],
    "revokes": [],
-   "receipt_after_invokes": 3
+   "receipt_after_invokes": 2
   },
-  "seed": 1031,
-  "keys": 8,
+  "seed": 1063,
+  "keys": 20,
   "checks": [
    "tool_plan"
   ],
@@ -124,16 +38,52 @@
  {
   "sched": {
    "name": "fuzz",
-   "n_workers": 2,
+   "n_workers": 4,
    "crashes": [
     {
      "on": "tool",
-     "nth": 9
+     "nth": 11
+    },
+    {
+     "on": "commit",
+     "nth": 8
     },
     {
      "on": "tool",
-     "nth": 6
+     "nth": 7
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 8,
+     "landed": true,
+     "window": 10
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 10,
+     "key_index": 0
     },
+    {
+     "after_invoke": 1,
+     "key_index": 5
+    }
+   ],
+   "receipt_after_invokes": 4
+  },
+  "seed": 1091,
+  "keys": 8,
+  "checks": [
+   "tool_plan"
+  ],
+  "detail": "the schedule declares 1 unknown outcome(s) but 0 fired; the interleaving it names was not "
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 2,
+   "crashes": [
     {
      "on": "tool",
      "nth": 8
@@ -141,33 +91,59 @@
    ],
    "unknowns": [
     {
-     "nth": 9,
-     "landed": true,
-     "window": 7
+     "nth": 6,
+     "landed": false,
+     "window": 2
     },
     {
      "nth": 7,
      "landed": true,
-     "window": 8
+     "window": 3
     }
    ],
    "revokes": [
     {
-     "after_invoke": 4,
-     "key_index": 8
+     "after_invoke": 5,
+     "target": "caller"
     },
     {
-     "after_invoke": 7,
-     "key_index": 9
-    },
-    {
-     "after_invoke": 8,
+     "after_invoke": 9,
      "key_index": 0
     }
    ],
    "receipt_after_invokes": 2
   },
-  "seed": 1009,
+  "seed": 1021,
+  "keys": 12,
+  "checks": [
+   "audit_explains"
+  ],
+  "detail": "audit for r0002 records an illegal transition 'ACKED' -> 'REVOKED'"
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 2,
+   "crashes": [
+    {
+     "on": "tool",
+     "nth": 7
+    },
+    {
+     "on": "tool",
+     "nth": 7
+    }
+   ],
+   "unknowns": [],
+   "revokes": [
+    {
+     "after_invoke": 4,
+     "target": "caller"
+    }
+   ],
+   "receipt_after_invokes": 8
+  },
+  "seed": 1087,
   "keys": 12,
   "checks": [
    "audit_explains"
@@ -180,43 +156,30 @@
    "n_workers": 2,
    "crashes": [
     {
-     "on": "tool",
-     "nth": 6
+     "on": "commit",
+     "nth": 4
     },
     {
-     "on": "commit",
+     "on": "tool",
      "nth": 7
-    },
-    {
-     "on": "tool",
-     "nth": 9
-    },
-    {
-     "on": "commit",
-     "nth": 10
     }
    ],
    "unknowns": [
     {
-     "nth": 7,
-     "landed": true,
+     "nth": 10,
+     "landed": false,
      "window": 2
     },
     {
-     "nth": 5,
+     "nth": 8,
      "landed": true,
-     "window": 7
+     "window": 8
     }
    ],
-   "revokes": [
-    {
-     "after_invoke": 4,
-     "target": "caller"
-    }
-   ],
-   "receipt_after_invokes": 3
+   "revokes": [],
+   "receipt_after_invokes": 4
   },
-  "seed": 1031,
+  "seed": 1013,
   "keys": 12,
   "checks": [
    "tool_plan"
@@ -226,39 +189,38 @@
  {
   "sched": {
    "name": "fuzz",
-   "n_workers": 2,
-   "crashes": [
-    {
-     "on": "tool",
-     "nth": 10
-    }
-   ],
+   "n_workers": 5,
+   "crashes": [],
    "unknowns": [
     {
-     "nth": 9,
-     "landed": false,
-     "window": 5
+     "nth": 3,
+     "landed": true,
+     "window": 8
     },
     {
-     "nth": 8,
+     "nth": 3,
      "landed": true,
-     "window": 6
+     "window": 2
     }
    ],
    "revokes": [
     {
-     "after_invoke": 6,
-     "target": "caller"
+     "after_invoke": 8,
+     "key_index": 4
     },
     {
-     "after_invoke": 4,
-     "key_index": 7
+     "after_invoke": 10,
+     "key_index": 5
+    },
+    {
+     "after_invoke": 3,
+     "target": "caller"
     }
    ],
-   "receipt_after_invokes": 6
+   "receipt_after_invokes": 0
   },
-  "seed": 1087,
-  "keys": 12,
+  "seed": 1021,
+  "keys": 16,
   "checks": [
    "tool_plan"
   ],
@@ -268,37 +230,42 @@
   "sched": {
    "name": "fuzz",
    "n_workers": 4,
-   "crashes": [],
-   "unknowns": [
+   "crashes": [
     {
-     "nth": 7,
-     "landed": false,
-     "window": 3
+     "on": "tool",
+     "nth": 8
     },
     {
-     "nth": 8,
+     "on": "commit",
+     "nth": 10
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 9,
+     "landed": false,
+     "window": 6
+    },
+    {
+     "nth": 4,
      "landed": true,
-     "window": 3
+     "window": 10
     }
    ],
    "revokes": [
     {
-     "after_invoke": 1,
-     "target": "caller"
+     "after_invoke": 5,
+     "key_index": 6
     },
     {
-     "after_invoke": 4,
-     "key_index": 10
-    },
-    {
-     "after_invoke": 7,
-     "key_index": 0
+     "after_invoke": 3,
+     "key_index": 7
     }
    ],
-   "receipt_after_invokes": 8
+   "receipt_after_invokes": 5
   },
-  "seed": 1013,
-  "keys": 12,
+  "seed": 1031,
+  "keys": 8,
   "checks": [
    "tool_plan"
   ],
@@ -310,58 +277,109 @@
    "n_workers": 3,
    "crashes": [
     {
-     "on": "tool",
-     "nth": 2
-    }
-   ],
-   "unknowns": [
-    {
-     "nth": 5,
-     "landed": true,
-     "window": 7
+     "on": "commit",
+     "nth": 8
     },
     {
-     "nth": 1,
-     "landed": true,
-     "window": 6
+     "on": "tool",
+     "nth": 3
     }
    ],
-   "revokes": [],
-   "receipt_after_invokes": 6
+   "unknowns": [],
+   "revokes": [
+    {
+     "after_invoke": 3,
+     "target": "caller"
+    },
+    {
+     "after_invoke": 4,
+     "key_index": 6
+    },
+    {
+     "after_invoke": 9,
+     "key_index": 14
+    }
+   ],
+   "receipt_after_invokes": 4
   },
-  "seed": 1021,
-  "keys": 8,
+  "seed": 1013,
+  "keys": 20,
   "checks": [
-   "tool_plan"
+   "audit_explains"
   ],
-  "detail": "the schedule declares 2 unknown outcome(s) but 1 fired; the interleaving it names was not "
+  "detail": "audit for r0017 records an illegal transition 'ACKED' -> 'REVOKED'"
  },
  {
   "sched": {
    "name": "fuzz",
-   "n_workers": 2,
+   "n_workers": 4,
    "crashes": [
     {
-     "on": "tool",
-     "nth": 5
+     "on": "commit",
+     "nth": 12
     }
    ],
    "unknowns": [
     {
-     "nth": 5,
-     "landed": true,
-     "window": 9
-    },
-    {
-     "nth": 2,
+     "nth": 10,
      "landed": false,
      "window": 4
     }
    ],
-   "revokes": [],
-   "receipt_after_invokes": 5
+   "revokes": [
+    {
+     "after_invoke": 3,
+     "target": "caller"
+    },
+    {
+     "after_invoke": 6,
+     "key_index": 3
+    }
+   ],
+   "receipt_after_invokes": 1
   },
-  "seed": 1021,
+  "seed": 1031,
+  "keys": 12,
+  "checks": [
+   "tool_plan"
+  ],
+  "detail": "the schedule declares 1 unknown outcome(s) but 0 fired; the interleaving it names was not "
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 5,
+   "crashes": [
+    {
+     "on": "commit",
+     "nth": 4
+    },
+    {
+     "on": "tool",
+     "nth": 1
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 8,
+     "landed": false,
+     "window": 5
+    },
+    {
+     "nth": 3,
+     "landed": true,
+     "window": 8
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 6,
+     "key_index": 2
+    }
+   ],
+   "receipt_after_invokes": 7
+  },
+  "seed": 1049,
   "keys": 12,
   "checks": [
    "tool_plan"
@@ -375,7 +393,191 @@
    "crashes": [
     {
      "on": "tool",
-     "nth": 9
+     "nth": 4
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 10,
+     "landed": true,
+     "window": 10
+    },
+    {
+     "nth": 5,
+     "landed": false,
+     "window": 10
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 4,
+     "key_index": 4
+    },
+    {
+     "after_invoke": 4,
+     "target": "caller"
+    },
+    {
+     "after_invoke": 5,
+     "key_index": 6
+    }
+   ],
+   "receipt_after_invokes": 2
+  },
+  "seed": 1063,
+  "keys": 8,
+  "checks": [
+   "tool_plan"
+  ],
+  "detail": "the schedule declares 2 unknown outcome(s) but 0 fired; the interleaving it names was not "
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 3,
+   "crashes": [
+    {
+     "on": "commit",
+     "nth": 12
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 6,
+     "landed": true,
+     "window": 9
+    },
+    {
+     "nth": 10,
+     "landed": false,
+     "window": 6
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 8,
+     "target": "caller"
+    },
+    {
+     "after_invoke": 6,
+     "target": "caller"
+    }
+   ],
+   "receipt_after_invokes": 6
+  },
+  "seed": 1021,
+  "keys": 12,
+  "checks": [
+   "tool_plan",
+   "completion"
+  ],
+  "detail": "the schedule declares 2 unknown outcome(s) but 1 fired; the interleaving it names was not "
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 2,
+   "crashes": [
+    {
+     "on": "tool",
+     "nth": 12
+    },
+    {
+     "on": "commit",
+     "nth": 6
+    },
+    {
+     "on": "commit",
+     "nth": 1
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 10,
+     "landed": false,
+     "window": 5
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 8,
+     "key_index": 7
+    },
+    {
+     "after_invoke": 10,
+     "key_index": 1
+    },
+    {
+     "after_invoke": 9,
+     "key_index": 9
+    }
+   ],
+   "receipt_after_invokes": 0
+  },
+  "seed": 1013,
+  "keys": 20,
+  "checks": [
+   "audit_explains"
+  ],
+  "detail": "audit for r0002 records an illegal transition 'ACKED' -> 'REVOKED'"
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 3,
+   "crashes": [
+    {
+     "on": "commit",
+     "nth": 10
+    },
+    {
+     "on": "commit",
+     "nth": 5
+    }
+   ],
+   "unknowns": [
+    {
+     "nth": 6,
+     "landed": true,
+     "window": 9
+    },
+    {
+     "nth": 5,
+     "landed": false,
+     "window": 3
+    }
+   ],
+   "revokes": [
+    {
+     "after_invoke": 9,
+     "target": "caller"
+    },
+    {
+     "after_invoke": 4,
+     "target": "caller"
+    }
+   ],
+   "receipt_after_invokes": 4
+  },
+  "seed": 1087,
+  "keys": 20,
+  "checks": [
+   "tool_plan"
+  ],
+  "detail": "the schedule declares 2 unknown outcome(s) but 1 fired; the interleaving it names was not "
+ },
+ {
+  "sched": {
+   "name": "fuzz",
+   "n_workers": 2,
+   "crashes": [
+    {
+     "on": "commit",
+     "nth": 6
+    },
+    {
+     "on": "tool",
+     "nth": 6
     },
     {
      "on": "tool",
@@ -383,46 +585,41 @@
     },
     {
      "on": "tool",
-     "nth": 10
-    },
-    {
-     "on": "commit",
-     "nth": 4
+     "nth": 11
     }
    ],
    "unknowns": [
     {
-     "nth": 9,
-     "landed": true,
-     "window": 3
+     "nth": 10,
+     "landed": false,
+     "window": 2
     },
     {
      "nth": 9,
-     "landed": true,
-     "window": 7
+     "landed": false,
+     "window": 8
     }
    ],
    "revokes": [
     {
-     "after_invoke": 10,
+     "after_invoke": 3,
      "target": "caller"
     },
     {
-     "after_invoke": 6,
-     "target": "caller"
+     "after_invoke": 8,
+     "key_index": 1
     },
     {
-     "after_invoke": 5,
-     "key_index": 10
+     "after_invoke": 1,
+     "key_index": 1
     }
    ],
-   "receipt_after_invokes": 5
+   "receipt_after_invokes": 6
   },
-  "seed": 1013,
-  "keys": 12,
+  "seed": 1063,
+  "keys": 8,
   "checks": [
-   "tool_plan",
-   "audit_explains"
+   "tool_plan"
   ],
   "detail": "the schedule declares 2 unknown outcome(s) but 0 fired; the interleaving it names was not "
  },
@@ -433,177 +630,70 @@
    "crashes": [
     {
      "on": "tool",
+     "nth": 11
+    },
+    {
+     "on": "tool",
      "nth": 9
     }
    ],
-   "unknowns": [
-    {
-     "nth": 8,
-     "landed": false,
-     "window": 9
-    }
-   ],
+   "unknowns": [],
    "revokes": [
     {
+     "after_invoke": 6,
+     "key_index": 9
+    },
+    {
      "after_invoke": 9,
-     "key_index": 4
+     "target": "caller"
+    },
+    {
+     "after_invoke": 3,
+     "key_index": 12
     }
    ],
-   "receipt_after_invokes": 4
+   "receipt_after_invokes": 7
   },
-  "seed": 1021,
-  "keys": 12,
+  "seed": 1087,
+  "keys": 20,
   "checks": [
    "audit_explains"
   ],
-  "detail": "audit for r0009 records an illegal transition 'ACKED' -> 'REVOKED'"
+  "detail": "audit for r0008 records an illegal transition 'ACKED' -> 'REVOKED'"
  },
  {
   "sched": {
    "name": "fuzz",
    "n_workers": 3,
-   "crashes": [
+   "crashes": [],
+   "unknowns": [
     {
-     "on": "tool",
-     "nth": 12
+     "nth": 3,
+     "landed": true,
+     "window": 4
     }
    ],
-   "unknowns": [],
    "revokes": [
     {
-     "after_invoke": 5,
-     "key_index": 8
-    }
-   ],
-   "receipt_after_invokes": 1
-  },
-  "seed": 1091,
-  "keys": 20,
-  "checks": [
-   "audit_explains"
-  ],
-  "detail": "audit for r0014 records an illegal transition 'ACKED' -> 'REVOKED'"
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 5,
-   "crashes": [
-    {
-     "on": "commit",
-     "nth": 5
+     "after_invoke": 3,
+     "target": "caller"
     },
     {
-     "on": "tool",
-     "nth": 8
-    }
-   ],
-   "unknowns": [],
-   "revokes": [
+     "after_invoke": 8,
+     "key_index": 5
+    },
     {
      "after_invoke": 2,
-     "key_index": 2
+     "target": "caller"
     }
    ],
-   "receipt_after_invokes": 2
+   "receipt_after_invokes": 0
   },
   "seed": 1031,
   "keys": 12,
   "checks": [
    "audit_explains"
   ],
-  "detail": "audit for r0004 records an illegal transition 'ACKED' -> 'REVOKED'"
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 5,
-   "crashes": [],
-   "unknowns": [
-    {
-     "nth": 10,
-     "landed": false,
-     "window": 3
-    },
-    {
-     "nth": 1,
-     "landed": true,
-     "window": 6
-    }
-   ],
-   "revokes": [
-    {
-     "after_invoke": 2,
-     "target": "caller"
-    },
-    {
-     "after_invoke": 5,
-     "key_index": 4
-    }
-   ],
-   "receipt_after_invokes": 4
-  },
-  "seed": 1091,
-  "keys": 12,
-  "checks": [
-   "tool_plan"
-  ],
-  "detail": "the schedule declares 2 unknown outcome(s) but 1 fired; the interleaving it names was not "
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 2,
-   "crashes": [
-    {
-     "on": "tool",
-     "nth": 10
-    }
-   ],
-   "unknowns": [],
-   "revokes": [
-    {
-     "after_invoke": 9,
-     "key_index": 11
-    },
-    {
-     "after_invoke": 7,
-     "target": "caller"
-    },
-    {
-     "after_invoke": 9,
-     "key_index": 3
-    }
-   ],
-   "receipt_after_invokes": 0
-  },
-  "seed": 1063,
-  "keys": 12,
-  "checks": [
-   "audit_explains"
-  ],
-  "detail": "audit for r0004 records an illegal transition 'ACKED' -> 'REVOKED'"
- },
- {
-  "sched": {
-   "name": "fuzz",
-   "n_workers": 5,
-   "crashes": [],
-   "unknowns": [
-    {
-     "nth": 9,
-     "landed": true,
-     "window": 3
-    }
-   ],
-   "revokes": [],
-   "receipt_after_invokes": 0
-  },
-  "seed": 1063,
-  "keys": 12,
-  "checks": [
-   "tool_plan"
-  ],
-  "detail": "the schedule declares 1 unknown outcome(s) but 0 fired; the interleaving it names was not "
+  "detail": "audit for r0013 records an illegal transition 'ACKED' -> 'REVOKED'"
  }
 ]

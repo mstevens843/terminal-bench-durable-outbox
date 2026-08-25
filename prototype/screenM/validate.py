@@ -22,8 +22,7 @@ sys.path.append("/work")
 from fuzz import install, run_one, evaluate      # noqa: E402
 from harness import pg, tool                      # noqa: E402
 
-ENGINES = ["v2ref", "opus3b", "opus1", "opus2", "e1",
-           "codex1", "codex2b", "codex3b"]
+ENGINES = ["v2ref", "fhc3", "opus3b"]
 
 # name, seed, keys, n_workers, after_invoke, key_index, receipt_after_invokes
 FAMILY = [

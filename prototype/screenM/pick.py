@@ -35,7 +35,7 @@ def main():
     pg.start_cluster(); tool.ensure_server()
     grid = [(s, a, k) for s in SEEDS for a in AFTER for k in KI]
     out = defaultdict(dict)
-    for eng in ("opus3b", "v2ref"):
+    for eng in ("fhc3", "v2ref"):
         install(f"/work/engines/{eng}")
         for seed, a, k in grid:
             out[(seed, a, k)][eng] = checks(sched(a, k), seed, 12)
@@ -44,8 +44,8 @@ def main():
     disc = []
     print("\n  point (seed, after_invoke, key_index) | opus3b | v2ref")
     for pt in grid:
-        o, r = out[pt]["opus3b"], out[pt]["v2ref"]
-        good = ("audit_explains" in o) and not r
+        o, r = out[pt]["fhc3"], out[pt]["v2ref"]
+        good = bool(o) and not r
         if good:
             disc.append(pt)
         if o or r:
