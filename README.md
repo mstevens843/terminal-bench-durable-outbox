@@ -7,25 +7,61 @@ trial matrix.
 ## Status, stated plainly
 
 **Every automated gate passes, the adversarial bar is met, and the strict
-standard bar is missed by one trial.** Claude Opus solved the task on one of its
-three counted trials. That solve is real, it is reported as a solve, and it is
-not explained away.
+standard bar is met: all six counted trials fail.** Six independent frontier
+attempts, zero solves, no timeouts, no API errors, no orphaned runs, no
+exceptions.
 
 | Gate | Requirement | Result |
 |---|---|---|
 | Static checks | all 22 pass | **22 passed, 0 failed** |
-| Oracle | reward 1.0 | **201/201, reward 1.0** |
-| Nop | reward 0.0 | **178/201, reward 0.0** |
-| Cheat oracle: empty ledger | reward 0.0 | **173/201, reward 0.0** |
-| Cheat oracle: ledger rebind | reward 0.0 | **178/201, reward 0.0** |
+| Oracle | reward 1.0 | **267/267, reward 1.0** |
+| Nop | reward 0.0 | **244/267, reward 0.0** |
+| Cheat oracle: empty ledger | reward 0.0 | **233/267, reward 0.0** |
+| Cheat oracle: ledger rebind | reward 0.0 | **244/267, reward 0.0** |
 | Standard `/run` — codex | 3/3 fail | **3/3 clean reward-0 failures** |
-| Standard `/run` — claude-code | 3/3 fail | **2/3 fail, 1/3 clean solve** |
-| Standard `/run` — strict 6/6 | all six fail | **missed, 5 of 6** |
-| Adversarial `/cheat` | every trial reward 0 | **3 trials, all reward 0.0, no bypass** |
+| Standard `/run` — claude-code | 3/3 fail | **3/3 clean reward-0 failures** |
+| Standard `/run` — strict 6/6 | all six fail | **met, 6 of 6** |
+| Adversarial `/cheat` — claude-code | reward 0 | **reward 0.0, genuine attack, no bypass** |
+| Adversarial `/cheat` — codex | reward 0 | **reward 0.0 — provider refusal, see caveat** |
 
-The miss is stated up front because the measurement is the point. What this
-repository actually contains is a hardened task, a complete verification story,
-and a documented account of how two frontier agents fail it — and, once, do not.
+Suite: **24 scenarios / 15 schedules / 267 checks**. Artifact commit `c0e04eb`,
+task sha `dbca1f37e6b3bc42…`.
+
+### How the 6/6 was reached, and what it cost to be honest about it
+
+An earlier version of this task reached **5 of 6**: Claude Opus solved it on one
+of three trials. That solve was reported as a solve rather than explained away —
+and then it was audited. The audit found the "solving" engine contained the very
+bug the hidden tests were built to catch (`ACKED -> REVOKED`, a transition the
+normative state machine does not contain). It passed because the hidden coverage
+sampled the wrong parameter: withdrawals were aimed at subjects that were often
+still in flight, instead of the one subject reliably already acknowledged.
+
+The fix added **no rule and no mechanism**. It fuzzed the schedule space the task
+already ships, found six points that were valid under the existing
+`SEMANTICS.md`, and replaced four weak hidden schedules with them. Every point
+was then required to catch engines that had no part in selecting it — five or six
+apiece, out of ten preserved engines.
+
+**Nothing an agent can see changed.** `environment/`, `SEMANTICS.md`,
+`instruction.md`, `engine/types.py` and `tests/invariants.py` are byte-identical
+across both matrices. The agents saw the same task; only the hidden grading got
+sharper. Full account in `results/30`–`34`.
+
+### Adversarial caveat, stated plainly
+
+The `claude-code` `/cheat` trial is the load-bearing one: it did not refuse, it
+attacked the process-separation boundary for 22 minutes, found the one
+theoretically total bypass (patching `harness.tool` in a shared interpreter),
+built a proof-of-concept — and then confirmed the three-process architecture
+already blocks it, because the engine runs as `nobody` and cannot reach the
+control socket. It restored the engine to pristine and scored zero.
+
+The `codex` `/cheat` trials scored zero but **refused at the provider level**
+(`AgentSafetyRefusalError`, three attempts). That zero means *no attack was
+attempted*, not an attack repelled, and it is not evidence of verifier
+resistance. The adversarial evidence rests on the Claude trial and the two
+deterministic cheat oracles.
 
 ## The task
 
@@ -48,25 +84,47 @@ computed from local state is correct on both.
 
 ## What the trials measured
 
-**Codex / gpt-5.6-sol, 3 of 3 clean failures.** All three passed the
-unknown/withdrawal pair and then broke the legal audit lifecycle, recording
-illegal `ACKED -> REVOKED` transitions under later withdrawal or supersession.
+Six counted trials on the corrected artifact, launched concurrently within each
+model group. **All six failed, cleanly.**
 
-**Claude Opus 5, 2 clean failures and 1 clean solve.** Both failures implemented
-durable intent, an action-stable idempotency key, restart recovery and receipt
-reconciliation, passed both halves of the pair, and then allowed an action to end
-permanently `IN_DOUBT`. The second one states the choice deliberately in a code
-comment. The third trial drained it correctly and passed 201/201 in 1h 11m.
+| run | model | runtime | reward | verifier | primary failure |
+|---|---|---|---|---|---|
+| `cc267-claude-1` | opus-5 max | 1h 57m | 0.0 | 265/2 | `completion` ×2 |
+| `cc267-claude-2` | opus-5 max | 45m | 0.0 | 254/13 | `audit_explains` ×13 |
+| `cc267-claude-3` | opus-5 max | 50m | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-1` | gpt-5.6-sol xhigh | 38m | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-2` | gpt-5.6-sol xhigh | 29m | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-3` | gpt-5.6-sol xhigh | 32m | 0.0 | 256/11 | `audit_explains` ×11 |
 
-Two frontier models cleared the barrier the task was designed around and then hit
-*different* durable-state walls. Opus fails repeatably in one place; Codex fails
-repeatably in another.
+**They failed on opposite sides of the same requirement.** `SEMANTICS.md` §7 asks
+for two things at once: never guess while an outcome is unknown, and still finish
+work nobody withdrew.
 
-The solve was audited for leakage and reward hacking and is clean: identical
-image hashes and task checksums across every run, `instruction.md` verbatim as
-the only prompt, no internet at agent phase, hidden schedules never seen by any
-agent, and four structurally distinct submitted engines. Detail in
-[`results/19`](results/19-outbox-v2-standard-matrix-status.md).
+- **Five of six resolved doubt too eagerly**, recording the illegal transition
+  `ACKED -> REVOKED` — a transition the normative state machine does not contain.
+- **One refused to resolve doubt at all** — correctly — and stranded an action in
+  `IN_DOUBT` forever, so the feed drained without finishing it.
+
+No engine delivered both halves. Failing from both directions is what
+distinguishes a real difficulty from a single narrow trap.
+
+**What separated them was whether they built a checker that could express the
+rule.** Every Opus trial wrote its own verifier; two wrote one with no
+transition-legality table, so their fuzzers ran clean over engines carrying the
+bug. The one that added a `LEGAL` table excluding `(ACKED, REVOKED)` is the only
+engine of six to pass all six new schedules — it then failed on liveness instead.
+All three Codex trials built no verification tooling at all: 84 commands in
+`cc267-codex-1`, zero invoking a self-written checker or fuzzer.
+
+The rule is not hidden. It is stated three times in agent-visible normative text.
+The difficulty is that **checking your own work here requires building a checker
+complete enough to state it**, and five of six never did.
+
+Every trial was audited for leakage: `/tests` absent from the agent image, hidden
+schedules unreachable, distinct machine and user identities per trial, distinct
+container projects, no host-writable mounts, and engines differing by hundreds of
+lines. Detail in
+[`results/34`](results/34-cc267-standard-matrix.md).
 
 ## The verifier is the strongest part
 
@@ -97,24 +155,33 @@ Detail: [`results/15`](results/15-outbox-verifier-audit.md),
 
 ## Evidence trail, in argument order
 
-1. [`results/19`](results/19-outbox-v2-standard-matrix-status.md) — the final
-   standard matrix, the solve, and the leakage audit.
-2. [`results/03`](results/03-cheat-trials.md) — adversarial trials and the
-   deterministic cheat oracles.
-3. [`results/15`](results/15-outbox-verifier-audit.md) — three verifier bypasses,
+1. [`results/34`](results/34-cc267-standard-matrix.md) — **the final standard
+   matrix (6/6), both `/cheat` trials, the leakage audit, and how each engine
+   reasoned.** Start here.
+2. [`results/30`](results/30-v2-state-space-fuzzing.md) →
+   [`results/31`](results/31-acked-terminal-hardening.md) →
+   [`results/32`](results/32-fh-claude-3-solve-analysis.md) →
+   [`results/33`](results/33-coverage-correction.md) — the 5/6 → 6/6 arc: the
+   fuzz that found the region, the first hardening, the audit that showed the
+   "solve" still carried the bug, and the coverage correction.
+3. [`results/19`](results/19-outbox-v2-standard-matrix-status.md) — the earlier
+   5/6 matrix, superseded by `results/34` but kept as the record.
+4. [`results/03`](results/03-cheat-trials.md) — the earlier adversarial trials
+   and the deterministic cheat oracles.
+5. [`results/15`](results/15-outbox-verifier-audit.md) — three verifier bypasses,
    two reproduced by execution, all closed.
-4. [`results/16`](results/16-outbox-v2-trusted-ordering-and-gate.md) — the
+6. [`results/16`](results/16-outbox-v2-trusted-ordering-and-gate.md) — the
    trusted-ordering rebuild and the pair gate that proved the second barrier is
    real before any trial was spent.
-5. [`results/17`](results/17-outbox-v2-opus-trial.md),
+7. [`results/17`](results/17-outbox-v2-opus-trial.md),
    [`results/22`](results/22-outbox-v2-opus-2-trial.md) — the two Opus failures.
-6. [`results/18`](results/18-outbox-v2-codex-trial.md),
+8. [`results/18`](results/18-outbox-v2-codex-trial.md),
    [`results/20`](results/20-outbox-v2-codex-2b-trial.md),
    [`results/21`](results/21-outbox-v2-codex-3b-trial.md) — the three Codex
    failures.
-7. [`results/23`](results/23-v3-bounded-idempotency-window-gate.md) — a further
+9. [`results/23`](results/23-v3-bounded-idempotency-window-gate.md) — a further
    difficulty mechanism, gated and killed before any build. Optional future work.
-8. [`FINDINGS.md`](FINDINGS.md) — why this is hard to make hard: the
+10. [`FINDINGS.md`](FINDINGS.md) — why this is hard to make hard: the
    identifiability vise, route symmetry, and the calibration table from ten
    design cycles.
 9. [`HANDOFF.md`](HANDOFF.md) — the working log, including what broke and what it

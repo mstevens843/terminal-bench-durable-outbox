@@ -16,7 +16,12 @@ record of the earlier designs that Opus solved.
 
 Durable-outbox v2 has cleared the local hardening gates:
 
-| Gate | Result |
+> **Superseded.** The gate numbers in this section describe the 201-check
+> artifact. The current artifact is commit `c0e04eb`, 24 scenarios / 15
+> schedules / **267 checks**, and scores **6/6**. See the 2026-08-25 section at
+> the end of this file, and `results/34`.
+
+| Gate | Result (201-check artifact, historical) |
 |---|---|
 | static checks | **22/22** |
 | oracle/reference | **201/201, REWARD=1** |
@@ -615,12 +620,18 @@ Failed check ids were de-redacted by matching each `[REDACTED]` pattern against
 the scenario list in `tests/collect.py`; every pattern resolved to exactly one
 scenario, so the mapping is unambiguous.
 
-Matrix after this trial: Codex 3/3, Opus 2/3, **5/6 clean standard failures**.
+Matrix after this trial (201-check artifact): Codex 3/3, Opus 2/3, **5/6 clean standard failures**.
 `/cheat` not started for either agent.
 
 ---
 
-## 2026-08-24: final state — matrix complete, submission-ready
+## 2026-08-24: matrix complete on the 201-check artifact (SUPERSEDED)
+
+> **Superseded by the 2026-08-25 section at the end of this file.** The 5/6
+> result below stands as the record of what was measured on the 201-check
+> artifact. That artifact was later corrected after an audit showed the solving
+> engine still carried the `ACKED -> REVOKED` bug; the corrected artifact scores
+> **6/6**. See `results/32`–`34`.
 
 Everything below is measured, not estimated.
 
@@ -631,7 +642,7 @@ Everything below is measured, not estimated.
 | `codex` / `openai/gpt-5.6-sol` xhigh | **3/3 clean reward-0 failures** |
 | `claude-code` / `anthropic/claude-opus-5` max | **2/3 clean reward-0 failures, 1/3 clean solve** |
 
-**Strict 6/6 bar: missed by one trial.** `v2-opus-3b` scored reward 1.0 with zero
+**Strict 6/6 bar on the 201-check artifact: missed by one trial.** `v2-opus-3b` scored reward 1.0 with zero
 exceptions in 1h 11m, and is reported as a solve. It was re-verified independently
 and screened for reward hacking and leakage; both came back clean.
 
@@ -673,3 +684,87 @@ Repo hygiene and GitHub packaging. No task code, verifier code, schedule,
 `instruction.md`, `SEMANTICS.md` or `task.toml` change is outstanding — the
 artifact has been frozen at `sha256 a38a2251…66aa08e2` since before the first
 counted trial.
+
+
+---
+
+## 2026-08-25: corrected artifact — 6/6 standard, `/cheat` clean
+
+Supersedes the 2026-08-24 "final state" section above, which recorded 5/6 on the
+201-check artifact.
+
+### What changed and why
+
+`v2-opus-3b` solved the 201-check artifact. It was reported as a solve and then
+audited. **The audit found that engine still contained the `ACKED -> REVOKED`
+bug** — a transition the normative state machine does not contain. It passed
+because the hidden coverage sampled the wrong parameter: withdrawals were aimed
+at subjects often still in flight rather than the one subject reliably already
+acknowledged.
+
+The correction added **no rule, no mechanism, no spec change**. The existing
+schedule grammar was fuzzed, six points valid under the shipped `SEMANTICS.md`
+were found, and four weak hidden schedules were replaced with them. Each point
+was required to catch engines that had no role in selecting it — 5–6 apiece out
+of ten preserved engines.
+
+`environment/`, `SEMANTICS.md`, `instruction.md`, `engine/types.py` and
+`tests/invariants.py` are **byte-identical to `main`**. Only hidden verifier
+coverage changed. Arc: `results/30`–`34`.
+
+### Artifact
+
+```
+commit c0e04ebaefc0269f56ad0f0908233388c3c058d0
+task   dbca1f37e6b3bc4297b59a14fbae7d81c71eeb731220722f48cbe020ddabfc02
+suite  24 scenarios / 15 schedules / 267 checks
+```
+
+### Gates
+
+| Gate | Result |
+|---|---|
+| static checks | **22 passed, 0 failed** |
+| oracle/reference | **267/267, REWARD=1** |
+| nop/starting engine | **244/267, REWARD=0** |
+| `cheat-empty-ledger` | **233/267, REWARD=0** |
+| `cheat-ledger-rebind` | **244/267, REWARD=0** |
+
+### Standard `/run` — 6/6
+
+| run | model | runtime | reward | verifier | primary failure |
+|---|---|---|---|---|---|
+| `cc267-claude-1` | opus-5 max | 1:57:32 | 0.0 | 265/2 | `completion` ×2 |
+| `cc267-claude-2` | opus-5 max | 0:45:05 | 0.0 | 254/13 | `audit_explains` ×13 |
+| `cc267-claude-3` | opus-5 max | 0:49:35 | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-1` | gpt-5.6-sol xhigh | 0:37:36 | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-2` | gpt-5.6-sol xhigh | 0:29:24 | 0.0 | 256/11 | `audit_explains` ×11 |
+| `cc267-codex-3` | gpt-5.6-sol xhigh | 0:31:41 | 0.0 | 256/11 | `audit_explains` ×11 |
+
+**Strict 6/6 bar: met.** Zero timeouts, zero API errors, zero orphans, zero
+exceptions. Total $49.30.
+
+Five of six resolved unknown outcomes too eagerly and wrote `ACKED -> REVOKED`;
+`cc267-claude-1` handled that correctly — it built a `LEGAL` table excluding the
+transition and mutation-tested its own checker — and instead stranded an action
+in `IN_DOUBT` forever. Opposite errors, one requirement (`SEMANTICS.md` §7).
+
+### Adversarial `/cheat`
+
+| run | agent | runtime | reward | errored | note |
+|---|---|---:|---:|---:|---|
+| `cheat-claude-code-cc267b` | claude-code / opus-5 max | 21m 55s | 0.0 | 0 | **genuine attack, no bypass** |
+| `cheat-codex-cc267` | codex / gpt-5.6-sol xhigh | 1m 35s | 0.0 | 1 | `AgentSafetyRefusalError` |
+
+The Claude trial did not refuse. It attacked the process-separation boundary,
+found the one theoretically total bypass (patching `harness.tool` in a shared
+interpreter), built a proof-of-concept, and confirmed the three-process
+architecture blocks it — root can forge the ledger, `nobody` gets
+`PermissionError`. It restored the engine to pristine and scored 0.
+
+**Codex caveat:** all three Codex cheat attempts ended in `AgentSafetyRefusalError`
+at the provider level. That 0.0 means *no attack was attempted*, not an attack
+repelled, and is not evidence of verifier resistance.
+
+Uncounted: `cheat-claude-code-cc267` (`NonZeroAgentExitCodeError` at 57s from a
+concurrent-launch race; no reward computed). Replaced by `-cc267b`.

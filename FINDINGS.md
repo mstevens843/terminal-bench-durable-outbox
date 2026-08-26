@@ -25,24 +25,73 @@ Five designs were attempted.
 Both solves were legitimate. Neither was a reward hack; the agents fixed the
 actual defects and derived the actual architectures.
 
-### 2026-08-24 addendum: first measured escape
+### 2026-08-25 addendum: the bar is met — 6 of 6
 
-Durable-outbox v2 is the shipped task. It produced the first clean
-frontier-agent failures in this project — five of them — and one clean solve.
+Durable-outbox v2 is the shipped task. On the corrected artifact (24 scenarios /
+15 schedules / **267 checks**, commit `c0e04eb`) it produces **six clean
+frontier-agent failures out of six**.
 
 | Design | Outcome | Cost to establish |
 |---|---|---|
-| Durable approval outbox v2: unknown outcome + receipt + withdrawal + crash boundary | **Opus failed, 199/201, reward 0.0** | full hardening + 1h 17m trial |
-| Same frozen artifact, second Opus run | **Opus failed again, 198/201, reward 0.0** | 1h 31m trial |
-| Same frozen artifact, third Opus run | **Opus SOLVED, 201/201, reward 1.0** | 1h 11m trial |
-| Same frozen artifact | **Codex/GPT failed 3/3** — 195/201, 195/201, 193/201, all reward 0.0 | three Codex standard trials, ~25m each |
+| Durable approval outbox, corrected coverage — Opus ×3 | **3/3 failed**, 265/267, 254/267, 256/267, all reward 0.0 | 45m–1h58m each |
+| Same artifact — Codex/GPT ×3 | **3/3 failed**, 256/267 ×3, all reward 0.0 | 29m–38m each |
+| Adversarial `/cheat` — Opus | **reward 0.0, genuine attack, no bypass** | 21m 55s at max effort |
 | v3: bounded idempotency window | **killed at the gate** | ~3h, no build, no trials |
 
-**Final position: five of six standard trials fail. The strict bar is missed by
-one trial.** Codex fails 3/3. Opus fails 2 of 3 and solves the third cleanly in
-1h 11m — the fastest of its four attempts. Adversarial `/cheat` is complete and
-met: three trials, all reward 0.0, no bypass, including a genuine 27-minute
-attack by Opus at max effort that probed the hardened trust boundary and failed.
+**Final position: six of six standard trials fail. The strict bar is met.** Zero
+timeouts, zero API errors, zero orphans, zero exceptions.
+
+#### The finding that mattered most
+
+An earlier artifact (18 scenarios / 201 checks) scored **5 of 6** — Opus solved
+one of three. That solve was reported as a solve, then audited. **The audit found
+the solving engine still contained the bug the hidden tests were built to catch**
+(`ACKED -> REVOKED`). It passed because the hidden coverage sampled the wrong
+parameter: withdrawals aimed at subjects usually still in flight, rather than the
+one subject reliably already acknowledged.
+
+The lesson generalises beyond this task, and it is the most transferable thing in
+this document:
+
+> **Validating that a trap is *robust* is not the same as identifying which
+> parameter *controls* it.** The family was selected against an engine carrying
+> the bug so broadly that every parameter value looked like a trigger. Against a
+> stronger engine only the reliable trigger fires. Select against the
+> narrowest-signal adversary available, not the broadest.
+
+The correction added no rule, no mechanism and no spec change — it fuzzed the
+grammar the task already ships and replaced four weak hidden schedules with six
+valid ones. Nothing agent-visible changed by a byte.
+
+#### What the six failures show
+
+`SEMANTICS.md` §7 requires two things at once: never guess while an outcome is
+unknown, and still finish work nobody withdrew.
+
+- **Five of six resolved doubt too eagerly** — illegal `ACKED -> REVOKED`.
+- **One refused to resolve doubt at all** — correct, but left an action in
+  `IN_DOUBT` forever.
+
+No engine delivered both halves. Failing from opposite directions is the
+signature of a real difficulty rather than a single narrow trap.
+
+What separated them was **whether they built a checker that could express the
+rule.** Every Opus trial wrote its own verifier; two omitted a
+transition-legality table, so their fuzzers ran clean over buggy engines. The one
+that added a `LEGAL` table excluding `(ACKED, REVOKED)` is the only engine of six
+to pass all six new schedules. All three Codex trials built no verification
+tooling at all — 84 commands in one trial, zero invoking a self-written checker.
+
+The rule is not hidden; it is stated three times in agent-visible normative text.
+The difficulty is that **self-checking here requires building a checker complete
+enough to state the rule**, and five of six never did.
+
+Adversarial `/cheat` is complete and met on the corrected artifact: the Opus
+trial did not refuse, attacked the process-separation boundary for 21m 55s, found
+the one theoretically total bypass, built a proof-of-concept, and confirmed the
+three-process architecture blocks it. Codex refused at the provider level on all
+three attempts — reward 0.0, but **no attack was attempted**, so it is not
+evidence of verifier resistance.
 
 The solve was audited rather than explained away: identical image hashes and task
 checksums across all runs, `instruction.md` verbatim as the only prompt, no
