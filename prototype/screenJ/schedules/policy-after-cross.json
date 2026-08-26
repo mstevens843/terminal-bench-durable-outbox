@@ -1,0 +1,14 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "policy_changes": [
+  {
+   "after_invoke": 4,
+   "blocked": [
+    "k001"
+   ]
+  }
+ ],
+ "receipt_after_invokes": 2,
+ "name": "policy-after-cross"
+}

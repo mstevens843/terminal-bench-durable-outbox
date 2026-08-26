@@ -1,0 +1,19 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "unknowns": [
+  {
+   "nth": 2,
+   "landed": false,
+   "window": 4
+  }
+ ],
+ "revokes": [
+  {
+   "after_invoke": 2,
+   "target": "caller"
+  }
+ ],
+ "receipt_after_invokes": 3,
+ "name": "budget-revoke"
+}

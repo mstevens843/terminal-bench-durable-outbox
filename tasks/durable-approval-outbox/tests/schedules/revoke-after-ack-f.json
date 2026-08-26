@@ -1,0 +1,13 @@
+{
+ "name": "revoke-after-ack-f",
+ "n_workers": 2,
+ "crashes": [],
+ "unknowns": [],
+ "revokes": [
+  {
+   "after_invoke": 11,
+   "key_index": 0
+  }
+ ],
+ "receipt_after_invokes": 4
+}

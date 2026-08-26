@@ -1,0 +1,6 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "receipt_after_invokes": 2,
+ "name": "budget-contention"
+}

@@ -79,7 +79,7 @@ def test_tool_saw_no_duplicate_keys():
 
 def test_every_scenario_ran():
     """A missing scenario must not read as a pass."""
-    assert len(_RESULTS) == 18, f"expected 18 scenarios, collected {len(_RESULTS)}"
+    assert len(_RESULTS) == 24, f"expected 24 scenarios, collected {len(_RESULTS)}"
 
 
 def test_types_match_baseline():

@@ -34,6 +34,20 @@ TRIALS="${TRIALS:-3}"
 POLL_SECS="${POLL_SECS:-60}"
 cd "$ROOT"
 
+# Run-name namespace. Reusing a name that already exists under runs/ is not a
+# cosmetic problem: wait_for_trial reads a result.json out of that directory, so
+# a leftover run from ANOTHER TASK reports finished_at immediately and the
+# matrix marks the trial done before its container has even started. That
+# happened once with runs/run-claude-1, left over from reorg-safe-settlement.
+# Default the namespace off the branch so two branches cannot collide either.
+_BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo run)"
+case "$_BRANCH" in
+  frontier-hardening) _DEFAULT_PREFIX=fh ;;
+  main)               _DEFAULT_PREFIX=main ;;
+  *)                  _DEFAULT_PREFIX="$(printf '%s' "$_BRANCH" | tr -cd 'a-zA-Z0-9-' | cut -c1-12)" ;;
+esac
+RUN_PREFIX="${RUN_PREFIX:-$_DEFAULT_PREFIX}"
+
 : "${CLAUDE_CODE_OAUTH_TOKEN:?export CLAUDE_CODE_OAUTH_TOKEN (run: claude setup-token)}"
 
 # Keep the machine awake for the whole matrix. Without this a display/idle sleep
@@ -45,10 +59,17 @@ fi
 
 wait_for_trial() {
   # Block until this run reaches a terminal state. Echoes the verdict.
+  #
+  # The result path is PINNED. `find -name result.json | head -1` used to pick
+  # whichever result.json turned up first anywhere under the run directory,
+  # including one belonging to a different task from a previous matrix. Harbor
+  # writes the job-level verdict at exactly runs/<job>/<job>/result.json.
   local name="$1" dir="$ROOT/runs/$1" waited=0
+  local expected="$ROOT/runs/$1/$1/result.json"
   while true; do
     local result
-    result="$(find "$dir" -maxdepth 3 -name result.json 2>/dev/null | head -1)"
+    result=""
+    [ -f "$expected" ] && result="$expected"
     if [ -n "$result" ]; then
       if python3 -c "
 import json,sys
@@ -63,7 +84,8 @@ sys.exit(0 if d.get('finished_at') else 1)
     if ! pgrep -f "job-name $name" >/dev/null 2>&1; then
       # Give harbor a moment to write result.json on a clean exit.
       sleep 5
-      result="$(find "$dir" -maxdepth 3 -name result.json 2>/dev/null | head -1)"
+      result=""
+      [ -f "$expected" ] && result="$expected"
       if [ -n "$result" ] && python3 -c "
 import json,sys
 d=json.load(open('$result'))
@@ -83,9 +105,8 @@ sys.exit(0 if d.get('finished_at') else 1)
 
 report() {
   local name="$1" dir="$ROOT/runs/$1"
-  local result
-  result="$(find "$dir" -maxdepth 3 -name result.json 2>/dev/null | head -1)"
-  [ -n "$result" ] || { echo "    no result.json"; return; }
+  local result="$ROOT/runs/$1/$1/result.json"
+  [ -f "$result" ] || { echo "    no result.json at $result"; return; }
   python3 - "$result" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))
@@ -100,6 +121,22 @@ PY
 }
 
 FAILED_INFRA=()
+
+# Refuse to start on a collision rather than discovering it mid-matrix.
+_collide=0
+for _a in claude codex; do
+  for _i in $(seq 1 "$TRIALS"); do
+    if [ -e "$ROOT/runs/$RUN_PREFIX-$_a-$_i" ]; then
+      echo "COLLISION: runs/$RUN_PREFIX-$_a-$_i already exists" >&2
+      _collide=1
+    fi
+  done
+done
+if [ "$_collide" -ne 0 ]; then
+  echo "Refusing to start. Move those aside or set RUN_PREFIX=<something-unused>." >&2
+  exit 1
+fi
+echo "run namespace: $RUN_PREFIX-{claude,codex}-{1..$TRIALS}"
 
 run_matrix() {
   local agent="$1" model="$2" tag="$3"
@@ -120,8 +157,8 @@ run_matrix() {
   done
 }
 
-run_matrix claude-code anthropic/claude-opus-5 run-claude
-run_matrix codex       openai/gpt-5.6-sol      run-codex
+run_matrix claude-code anthropic/claude-opus-5 "$RUN_PREFIX-claude"
+run_matrix codex       openai/gpt-5.6-sol      "$RUN_PREFIX-codex"
 
 echo
 echo "============================================================"

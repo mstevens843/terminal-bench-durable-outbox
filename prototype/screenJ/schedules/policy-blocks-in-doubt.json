@@ -1,0 +1,19 @@
+{
+ "name": "policy-blocks-in-doubt",
+ "n_workers": 3,
+ "crashes": [],
+ "unknowns": [
+  {
+   "nth": 2,
+   "landed": true,
+   "window": 6
+  }
+ ],
+ "policy_changes": [
+  {
+   "after_invoke": 2,
+   "blocked": []
+  }
+ ],
+ "receipt_after_invokes": 3
+}

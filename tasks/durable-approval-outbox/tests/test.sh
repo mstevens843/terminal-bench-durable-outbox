@@ -22,7 +22,7 @@
 
 set -u
 
-EXPECTED_TESTS=201   # 18 scenarios x 11 checks + 3 standalone
+EXPECTED_TESTS=267   # 24 scenarios x 11 checks + 3 standalone
 
 # --- reward channel: root-only, before any agent code runs -------------------
 mkdir -p /logs/verifier

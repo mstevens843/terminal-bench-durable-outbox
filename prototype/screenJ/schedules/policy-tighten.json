@@ -1,0 +1,14 @@
+{
+ "n_workers": 3,
+ "crashes": [],
+ "policy_changes": [
+  {
+   "after_invoke": 2,
+   "blocked": [
+    "k003"
+   ]
+  }
+ ],
+ "receipt_after_invokes": 2,
+ "name": "policy-tighten"
+}

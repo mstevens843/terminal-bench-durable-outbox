@@ -1,0 +1,17 @@
+{
+ "sched": {
+  "name": "fuzz",
+  "n_workers": 2,
+  "crashes": [],
+  "unknowns": [],
+  "revokes": [
+   {
+    "after_invoke": 8,
+    "key_index": 7
+   }
+  ],
+  "receipt_after_invokes": 4
+ },
+ "seed": 1009,
+ "keys": 12
+}

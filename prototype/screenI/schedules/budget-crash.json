@@ -1,0 +1,11 @@
+{
+ "n_workers": 3,
+ "crashes": [
+  {
+   "on": "tool",
+   "nth": 1
+  }
+ ],
+ "receipt_after_invokes": 2,
+ "name": "budget-crash"
+}
